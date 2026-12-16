@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Twin Pictures — Spot the Difference</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="app">
+  <header id="topbar">
+    <div id="logo"><span class="logo-a">◐</span> TWIN&nbsp;PICTURES
+      <small>spot the difference</small></div>
+    <div id="scene-title">
+      <div id="scene-name">Harbor Dawn</div>
+      <div id="scene-sub">Level 1 of 12 · Normal · 8 differences</div>
+    </div>
+    <div id="modes">
+      <button data-mode="campaign" class="mode on">Campaign</button>
+      <button data-mode="daily" class="mode">Daily ✦</button>
+      <button data-mode="blitz" class="mode">Blitz 60s</button>
+      <button data-mode="zen" class="mode">Zen</button>
+    </div>
+    <button id="mute" title="Sound (M)">♪</button>
+  </header>
+
+  <div id="hud">
+    <div id="counter"><span id="left-num">8</span><span id="left-word">LEFT<br>TO FIND</span></div>
+    <div id="dots"></div>
+    <div class="stat"><label>TIME</label><b id="time">2:30</b></div>
+    <div class="stat"><label>SCORE</label><b id="score">0</b></div>
+    <div class="stat"><label>STREAK</label><b id="streak">×0</b></div>
+    <div class="stat"><label>MISSES</label><b id="misses">0</b></div>
+    <button id="hint">💡 Hint <span id="hints-left">3</span></button>
+    <div id="diff-pick">
+      <button data-diff="easy">Easy · 5</button>
+      <button data-diff="normal" class="on">Normal · 8</button>
+      <button data-diff="hard">Hard · 12</button>
+    </div>
+  </div>
+  <div id="timebar"><div id="timefill"></div></div>
+
+  <main id="stage">
+    <figure class="panel">
+      <figcaption>ORIGINAL</figcaption>
+      <canvas id="left" width="1120" height="840"></canvas>
+    </figure>
+    <figure class="panel">
+      <figcaption>THE TWIN — click a difference, either side</figcaption>
+      <canvas id="right" width="1120" height="840"></canvas>
+    </figure>
+    <div id="overlay" class="hidden">
+      <div id="overlay-card">
+        <div id="overlay-stars">★★★</div>
+        <h2 id="overlay-title">Picture complete!</h2>
+        <p id="overlay-text"></p>
+        <div id="overlay-btns">
+          <button id="again">Play again</button>
+          <button id="next" class="primary">Next picture →</button>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer id="gallery-wrap">
+    <div id="gallery-label">12 PICTURES — pick one, earn up to ★★★ each</div>
+    <div id="gallery"></div>
+    <div id="howto">Click a difference on either picture · wrong clicks cost 5 seconds ·
+      <b>H</b> hint · <b>Z</b> magnifier · <b>N</b> next · <b>M</b> sound</div>
+  </footer>
+</div>
+<script type="module" src="src/main.js"></script>
+</body>
+</html>
